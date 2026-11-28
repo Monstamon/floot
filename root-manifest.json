@@ -1,0 +1,72 @@
+{
+  "id": "your-bot-id",
+  "version": "1.0.0",
+  "package": {
+    "server": {
+      "launch": "dist/main.js",
+      "deploy": ["dist"],
+      "nodeModules": ["node_modules"]
+    }
+  },
+  "settings": {
+    "groups": [
+      {
+        "key": "bridge",
+        "title": "Root <-> Fluxer Bridge",
+        "items": [
+          {
+            "key": "rootChannelId",
+            "title": "Root-Kanal-ID",
+            "description": "ID des Root-Kanals, der gebridged wird. In Root: Developer Mode aktivieren und die Kanal-ID kopieren.",
+            "required": true,
+            "confirmation": "Speichern",
+            "text": {}
+          },
+          {
+            "key": "fluxerWebhookUrl",
+            "title": "Fluxer-Webhook-URL",
+            "description": "Vollstaendige Webhook-URL aus Fluxer (Community-Einstellungen -> Webhooks), z.B. https://api.fluxer.app/v1/webhooks/{id}/{token}. Die Fluxer-API-Basis wird daraus abgeleitet.",
+            "required": true,
+            "confirmation": "Speichern",
+            "text": {}
+          },
+          {
+            "key": "fluxerChannelId",
+            "title": "Fluxer-Kanal-ID",
+            "description": "ID des Fluxer-Kanals, der gebridged wird.",
+            "required": true,
+            "confirmation": "Speichern",
+            "text": {}
+          },
+          {
+            "key": "fluxerBotToken",
+            "title": "Fluxer-Bot-Token",
+            "description": "Token eines Fluxer-Bots, der Mitglied des Fluxer-Servers ist und im Kanal VIEW_CHANNEL + READ_MESSAGE_HISTORY hat. Wird zum Abrufen neuer Fluxer-Nachrichten benoetigt (Root hat keine eingehenden Webhooks, daher fragt dieser Bot aktiv ab). Vertraulich behandeln.",
+            "required": true,
+            "confirmation": "Speichern",
+            "text": {}
+          },
+          {
+            "key": "pollIntervalMinutes",
+            "title": "Poll-Intervall (Minuten)",
+            "description": "Wie oft neue Fluxer-Nachrichten abgerufen werden (Root ermoeglicht keine Echtzeit-Lieferung aus externen Quellen). Minimum 1.",
+            "required": true,
+            "confirmation": "Speichern",
+            "number": {
+              "minValue": 1,
+              "maxValue": 60,
+              "step": 1,
+              "defaultValue": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "channel": {
+      "createMessage": true,
+      "createMessageMention": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+.env
+*.sqlite3
+package-lock.json
